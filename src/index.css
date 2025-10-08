@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .app {
+    @apply flex items-center justify-center h-screen bg-blue-600;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6 w-96 text-center;
+  }
+
+  .tab-input {
+    @apply border-b border-gray-300 outline-none w-full text-center mb-4 p-1;
+  }
+
+  .tabs {
+    @apply flex justify-center gap-4 mb-4 text-sm font-semibold;
+  }
+
+  .tabs span {
+    @apply text-gray-400;
+  }
+
+  .tabs span.active {
+    @apply text-black;
+  }
+
+  .content {
+    @apply text-lg font-medium;
+  }
+}
