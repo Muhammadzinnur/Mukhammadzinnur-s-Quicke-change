@@ -1,43 +1,37 @@
-import { useState } from "react";
-import "./index.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Sidebar } from "./components/Sidebar";
+import { Header } from "./Components/Header";
+import { OverviewPage } from "./Pages/Overview";
+import { TicketsPage } from "./Pages/Tickets";
 
-export default function App() {
-  const [tab, setTab] = useState(2);
-
-  const handleKeyPress = (e) => {
-    if (e.key === "Enter") {
-      const index = parseInt(e.target.value, 10);
-      if ([1, 2, 3].includes(index)) {
-        setTab(index);
-      } else {
-        alert("Faqat 1, 2 yoki 3 kiriting!");
-      }
-      e.target.value = "";
-    }
-  };
-
+function App() {
   return (
-    <div className="app">
-      <div className="card">
-        <input
-          type="number"
-          placeholder="Enter tab index"
-          onKeyDown={handleKeyPress}
-          className="tab-input"
-        />
+    <BrowserRouter>
+      <div className="flex min-h-screen bg-slate-100">
+        <Sidebar />
 
-        <div className="tabs">
-          <span className={tab === 1 ? "active" : ""}>POSITIVE</span>
-          <span className={tab === 2 ? "active" : ""}>NEGATIVE</span>
-          <span className={tab === 3 ? "active" : ""}>NEUTRAL</span>
-        </div>
+        <div className="flex w-full flex-col">
+          <Header />
 
-        <div className="content">
-          {tab === 1 && "Positive content"}
-          {tab === 2 && "Negative content"}
-          {tab === 3 && "Neutral content"}
+          <main className="flex-1 space-y-6 p-6 lg:p-10">
+            <Routes>
+              <Route path="/" element={<OverviewPage />} />
+              <Route path="/tickets" element={<TicketsPage />} />
+              <Route
+                path="*"
+                element={
+                  <div className="text-center text-slate-600">
+                    <h2 className="text-2xl font-semibold mb-2">404 – Page Not Found</h2>
+                    <p>The page you’re looking for doesn’t exist.</p>
+                  </div>
+                }
+              />
+            </Routes>
+          </main>
         </div>
       </div>
-    </div>
+    </BrowserRouter>
   );
 }
+
+export default App;
